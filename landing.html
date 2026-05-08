@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel San José </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0a0f1a',
+                        deepblue: '#0d1b2a',
+                        navy: '#1b2d45',
+                        charcoal: '#4a5568',
+                        steel: '#7a8599',
+                        cloud: '#F8F9FB',
+                        cool: '#E2E8F0',
+                        primary: '#E43D30',
+                        coral: '#F15A3C',
+                        orange: '#F97316',
+                        salmon: '#FF6B6B',
+                        gold: '#C9A84C',
+                        softgold: '#D4B968',
+                        cream: '#FDF8EF'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif']
+                    },
+                    letterSpacing: {
+                        tight: '-0.02em',
+                        tighter: '-0.04em'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cloud font-sans text-charcoal antialiased">
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress fixed top-0 left-0 w-full h-[2px] z-[60]" style="background: linear-gradient(90deg, #C9A84C, #E8D48B, #C9A84C);"></div>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 h-20" id="mainNav">
+        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-gold/30" style="background: rgba(201,168,76,0.1);">
+                    <span class="iconify text-gold text-xl" data-icon="mdi:bed"></span>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-white text-lg leading-none tracking-wide">HOTEL SAN JOSÉ</span>
+                    <span class="block text-[9px] font-medium text-gold/60 uppercase tracking-[0.2em]">Tu hogar lejos de casa</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="text-sm font-medium text-white/60 hover:text-gold transition-colors duration-300">Inicio</a>
+                <a href="#habitaciones" class="text-sm font-medium text-white/60 hover:text-gold transition-colors duration-300">Habitaciones</a>
+                <a href="#servicios" class="text-sm font-medium text-white/60 hover:text-gold transition-colors duration-300">Servicios</a>
+                <a href="#galeria" class="text-sm font-medium text-white/60 hover:text-gold transition-colors duration-300">Galería</a>
+                <a href="#opiniones" class="text-sm font-medium text-white/60 hover:text-gold transition-colors duration-300">Opiniones</a>
+                <a href="#contacto" class="text-sm font-medium text-white/60 hover:text-gold transition-colors duration-300">Contacto</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button id="menuToggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors">
+                    <span class="iconify text-2xl text-white/80" data-icon="mdi:menu" id="menuIcon"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu md:hidden border-t border-white/5" id="mobileMenu" style="background: rgba(10,15,26,0.95); backdrop-filter: blur(20px);">
+            <div class="px-6 py-4 flex flex-col gap-3">
+                <a href="#inicio" class="mobile-link py-2 text-sm font-medium text-white/60 hover:text-gold transition-colors">Inicio</a>
+                <a href="#habitaciones" class="mobile-link py-2 text-sm font-medium text-white/60 hover:text-gold transition-colors">Habitaciones</a>
+                <a href="#servicios" class="mobile-link py-2 text-sm font-medium text-white/60 hover:text-gold transition-colors">Servicios</a>
+                <a href="#galeria" class="mobile-link py-2 text-sm font-medium text-white/60 hover:text-gold transition-colors">Galería</a>
+                <a href="#opiniones" class="mobile-link py-2 text-sm font-medium text-white/60 hover:text-gold transition-colors">Opiniones</a>
+                <a href="#contacto" class="mobile-link py-2 text-sm font-medium text-white/60 hover:text-gold transition-colors">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://z-cdn-media.chatglm.cn/files/232dc42e-cd77-4d30-a066-f1408599869d.png?auth_key=1878006460-4acbb6321698432f9f136220d217775f-0-b60023922dbdc9220769de43ef261465" alt="Hotel San José" class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-gold/3 rounded-full blur-[150px]"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-64 h-64 bg-amber-400/3 rounded-full blur-[100px]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-40 pb-20 w-full">
+            <div class="max-w-3xl">
+                <div class="opacity-0-init animate-fade-in-up divider-gold mb-8"></div>
+
+                <div class="opacity-0-init animate-fade-in-up delay-100 mb-6">
+                    <span class="text-gold/70 text-xs font-medium uppercase tracking-[0.25em]">Jr. San Carlos 933</span>
+                </div>
+
+                <h1 class="opacity-0-init animate-fade-in-up delay-200 serif-hero text-5xl md:text-7xl lg:text-8xl text-white leading-[0.95] tracking-tight mb-10">
+                    Hotel<br>
+                    <span class="text-gold-shimmer">San José</span>
+                </h1>
+
+                <div class="opacity-0-init animate-fade-in-up delay-400 w-12 h-px bg-white/20 mb-10"></div>
+
+                <p class="opacity-0-init animate-fade-in-up delay-400 text-base md:text-lg text-white/55 font-light leading-relaxed mb-10 max-w-lg">
+                    Descanso y tranquilidad en un entorno acogedor. Habitaciones cómodas, atención personalizada y la mejor ubicación para tu estancia.
+                </p>
+
+                <div class="opacity-0-init animate-fade-in-up delay-500 flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/51991851770?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20San%20Jos%C3%A9" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 text-sm font-medium px-8 py-4 rounded-xl transition-all duration-300 bg-white/5 border border-white/10 text-white/70 hover:bg-white/10 hover:text-white">
+                        <span class="iconify text-[#25D366]" data-icon="mdi:whatsapp"></span>
+                        Contáctanos por WhatsApp
+                    </a>
+                </div>
+
+                <div class="opacity-0-init animate-fade-in-up delay-800 flex flex-wrap gap-10 mt-16 pt-10 border-t border-white/8">
+                    <div>
+                        <span class="font-serif text-3xl text-white/90 font-light">15<span class="text-gold/60">+</span></span>
+                        <span class="block text-white/30 text-xs mt-1 uppercase tracking-widest">Años</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-3xl text-white/90 font-light">4.5</span>
+                        <span class="block text-white/30 text-xs mt-1 uppercase tracking-widest flex items-center gap-1">
+                            <span class="iconify text-gold/60 text-sm" data-icon="mdi:star"></span> Google
+                        </span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-3xl text-white/90 font-light">24<span class="text-gold/60">/7</span></span>
+                        <span class="block text-white/30 text-xs mt-1 uppercase tracking-widest">Disponible</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0-init animate-fade-in delay-800">
+            <span class="text-white/20 text-[10px] uppercase tracking-[0.3em]">Descubrir</span>
+            <div class="w-px h-10 bg-gradient-to-b from-gold/40 to-transparent" style="animation: pulse-soft 2s ease-in-out infinite;"></div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="grid-bg absolute inset-0"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div class="scroll-animate opacity-0-init relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-[0_40px_80px_-20px_rgba(17,17,17,0.12)]">
+                        <img src="https://z-cdn-media.chatglm.cn/files/232dc42e-cd77-4d30-a066-f1408599869d.png?auth_key=1878006460-4acbb6321698432f9f136220d217775f-0-b60023922dbdc9220769de43ef261465" alt="Hotel San José" class="w-full h-[400px] lg:h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-midnight/20 to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl p-5 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] border border-cool/50 animate-float">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center">
+                                <span class="iconify text-gold text-2xl" data-icon="mdi:heart-outline"></span>
+                            </div>
+                            <div>
+                                <span class="font-display font-bold text-midnight text-lg">98%</span>
+                                <span class="block text-steel text-xs">Huéspedes satisfechos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-animate opacity-0-init">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-4">Sobre Nosotros</span>
+                    <h2 class="font-display font-bold text-4xl text-midnight tracking-tight mb-6 leading-tight">
+                        Bienvenido al<br><span class="text-gradient">Hotel San José</span>
+                    </h2>
+                    <p class="text-lg text-steel leading-relaxed mb-6">
+                        Con más de 15 años de experiencia, nos hemos consolidado como la opción preferida para viajeros que buscan comodidad, seguridad y un trato familiar en cada una de sus visitas.
+                    </p>
+                    <p class="text-base text-steel leading-relaxed mb-8">
+                        Ubicados en Jr. San Carlos 933, ofrecemos un entorno tranquilo y accesible. Nuestro equipo está comprometido en hacer que tu estancia sea placentera, desde habitaciones impecables hasta recomendaciones locales.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-primary" data-icon="mdi:check-bold"></span>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">Ubicación privilegiada</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-primary" data-icon="mdi:check-bold"></span>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">Precio accesible</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-primary" data-icon="mdi:check-bold"></span>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">Atención 24 horas</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-primary" data-icon="mdi:check-bold"></span>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">Limpieza diaria</span>
+                        </div>
+                    </div>
+
+                    <a href="#contacto" class="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all">
+                        Conoce más sobre nosotros
+                        <span class="iconify" data-icon="mdi:arrow-right"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ROOMS ============ -->
+    <section id="habitaciones" class="py-24 bg-cloud relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-animate opacity-0-init">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-4">Nuestras Habitaciones</span>
+                <h2 class="font-display font-bold text-4xl text-midnight tracking-tight mb-4">
+                    Comodidad para cada <span class="text-gradient">necesidad</span>
+                </h2>
+                <p class="text-lg text-steel leading-relaxed">
+                    Cada habitación cuenta con mesa, TV de 55 pulgadas y baño propio para tu mayor comodidad.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Sencilla -->
+                <div class="room-card bg-white rounded-2xl overflow-hidden border border-cool/80 transition-all duration-300 scroll-animate opacity-0-init">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://z-cdn-media.chatglm.cn/files/e2690ea9-5e33-48e5-9846-f4aac511d690.jpeg?auth_key=1878217938-d7f0821d062540df8853aab926318ebe-0-911e741c3cb95e20154c1d0f76dffc20" alt="Habitación Sencilla" class="room-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                            <span class="text-xs font-semibold text-midnight">Sencilla</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-midnight mb-2">Habitación Sencilla</h3>
+                        <p class="text-sm text-steel leading-relaxed mb-4">Perfecta para viajeros individuales. Cama individual, mesa, TV 55" y baño propio.</p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:bed-single"></span>1 Cama
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:account"></span>1 Pers.
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:television"></span>TV 55"
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:table-furniture"></span>Mesa
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-steel">Desde</span>
+                            <span class="font-display font-bold text-2xl text-primary ml-1">S/20</span>
+                            <span class="text-xs text-steel">/noche</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doble - Popular -->
+                <div class="room-card bg-white rounded-2xl overflow-hidden border-2 border-primary/20 transition-all duration-300 relative scroll-animate opacity-0-init">
+                    <div class="absolute top-0 left-0 right-0 gradient-brand text-white text-xs font-semibold text-center py-1.5 z-10">
+                        ⭐ MÁS POPULAR
+                    </div>
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://z-cdn-media.chatglm.cn/files/0cbd4e9b-f81c-428d-a684-f69116f743c4.jpeg?auth_key=1878217938-da3c43fb4dc549af8bc840083c8596d2-0-2697f38b20677301df22d7d162cfbe3a" alt="Habitación Doble" class="room-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                            <span class="text-xs font-semibold text-midnight">Doble</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-midnight mb-2">Habitación Doble</h3>
+                        <p class="text-sm text-steel leading-relaxed mb-4">Ideal para parejas o amigos. Dos camas individuales, mesa, TV 55" y baño propio.</p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:bed"></span>2 Camas
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:account"></span>2-3 Pers.
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:television"></span>TV 55"
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:table-furniture"></span>Mesa
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-steel">Desde</span>
+                            <span class="font-display font-bold text-2xl text-primary ml-1">S/30</span>
+                            <span class="text-xs text-steel">/noche</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matrimonial -->
+                <div class="room-card bg-white rounded-2xl overflow-hidden border border-cool/80 transition-all duration-300 scroll-animate opacity-0-init">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://z-cdn-media.chatglm.cn/files/965c308e-152c-40a1-8989-403565e31f6e.jpeg?auth_key=1878217938-2b6643cb821d48b58ad59088f2ea6982-0-674cd5c05ae1fcee3a73308894d0ec66" alt="Habitación Matrimonial" class="room-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                            <span class="text-xs font-semibold text-midnight">Matrimonial</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-midnight mb-2">Habitación Matrimonial</h3>
+                        <p class="text-sm text-steel leading-relaxed mb-4">Mayor espacio y comodidad. Cama matrimonial, mesa, TV 55" y baño propio completo.</p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:bed-king"></span>Matrimonial
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:account"></span>2 Pers.
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:television"></span>TV 55"
+                            </span>
+                            <span class="text-xs bg-cloud px-2.5 py-1 rounded-md text-steel">
+                                <span class="iconify inline-block mr-1 align-middle" data-icon="mdi:table-furniture"></span>Mesa
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-steel">Desde</span>
+                            <span class="font-display font-bold text-2xl text-primary ml-1">S/40</span>
+                            <span class="text-xs text-steel">/noche</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ AMENITIES ============ -->
+    <section id="servicios" class="py-24 bg-white relative overflow-hidden">
+        <div class="grid-bg absolute inset-0"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-animate opacity-0-init">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-4">Servicios y Amenidades</span>
+                <h2 class="font-display font-bold text-4xl text-midnight tracking-tight mb-4">
+                    Todo lo que <span class="text-gradient">necesitas</span>
+                </h2>
+                <p class="text-lg text-steel leading-relaxed">Pensamos en cada detalle para que tu estancia sea perfecta.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="amenity-card bg-cloud rounded-2xl p-6 text-center transition-all duration-300 border border-transparent scroll-animate opacity-0-init">
+                    <div class="amenity-icon w-14 h-14 rounded-2xl bg-white border border-cool flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <span class="iconify text-2xl text-primary" data-icon="mdi:wifi"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-midnight mb-1">WiFi Gratis</h4>
+                    <p class="text-xs text-steel">Alta velocidad</p>
+                </div>
+
+                <div class="amenity-card bg-cloud rounded-2xl p-6 text-center transition-all duration-300 border border-transparent scroll-animate opacity-0-init">
+                    <div class="amenity-icon w-14 h-14 rounded-2xl bg-white border border-cool flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <span class="iconify text-2xl text-primary" data-icon="mdi:television-classic"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-midnight mb-1">TV 55 Pulgadas</h4>
+                    <p class="text-xs text-steel">En cada habitación</p>
+                </div>
+
+                <div class="amenity-card bg-cloud rounded-2xl p-6 text-center transition-all duration-300 border border-transparent scroll-animate opacity-0-init">
+                    <div class="amenity-icon w-14 h-14 rounded-2xl bg-white border border-cool flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <span class="iconify text-2xl text-primary" data-icon="mdi:shower-head"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-midnight mb-1">Baño Propio</h4>
+                    <p class="text-xs text-steel">Agua caliente 24h</p>
+                </div>
+
+                <div class="amenity-card bg-cloud rounded-2xl p-6 text-center transition-all duration-300 border border-transparent scroll-animate opacity-0-init">
+                    <div class="amenity-icon w-14 h-14 rounded-2xl bg-white border border-cool flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <span class="iconify text-2xl text-primary" data-icon="mdi:table-furniture"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-midnight mb-1">Mesa</h4>
+                    <p class="text-xs text-steel">En cada habitación</p>
+                </div>
+
+                <div class="amenity-card bg-cloud rounded-2xl p-6 text-center transition-all duration-300 border border-transparent scroll-animate opacity-0-init">
+                    <div class="amenity-icon w-14 h-14 rounded-2xl bg-white border border-cool flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <span class="iconify text-2xl text-primary" data-icon="mdi:shield-check"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-midnight mb-1">Seguridad 24/7</h4>
+                    <p class="text-xs text-steel">Vigilancia permanente</p>
+                </div>
+
+                <div class="amenity-card bg-cloud rounded-2xl p-6 text-center transition-all duration-300 border border-transparent scroll-animate opacity-0-init">
+                    <div class="amenity-icon w-14 h-14 rounded-2xl bg-white border border-cool flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <span class="iconify text-2xl text-primary" data-icon="mdi:broom"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-midnight mb-1">Limpieza Diaria</h4>
+                    <p class="text-xs text-steel">Housekeeping</p>
+                </div>
+
+                <div class="amenity-card bg-cloud rounded-2xl p-6 text-center transition-all duration-300 border border-transparent scroll-animate opacity-0-init">
+                    <div class="amenity-icon w-14 h-14 rounded-2xl bg-white border border-cool flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <span class="iconify text-2xl text-primary" data-icon="mdi:room-service"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-midnight mb-1">Recepción</h4>
+                    <p class="text-xs text-steel">Atención 24 horas</p>
+                </div>
+
+                <div class="amenity-card bg-cloud rounded-2xl p-6 text-center transition-all duration-300 border border-transparent scroll-animate opacity-0-init">
+                    <div class="amenity-icon w-14 h-14 rounded-2xl bg-white border border-cool flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <span class="iconify text-2xl text-primary" data-icon="mdi:hot-tub"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-midnight mb-1">Agua Caliente</h4>
+                    <p class="text-xs text-steel">Sin interrupción</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section id="galeria" class="py-24 bg-cloud relative overflow-hidden">
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-animate opacity-0-init">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-4">Galería</span>
+                <h2 class="font-display font-bold text-4xl text-midnight tracking-tight mb-4">
+                    Conoce nuestras <span class="text-gradient">instalaciones</span>
+                </h2>
+                <p class="text-lg text-steel leading-relaxed">Un vistazo a lo que te espera en tu próxima visita.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 scroll-animate opacity-0-init">
+                <!-- Imagen principal: fachada -->
+                <div class="gallery-item relative rounded-2xl overflow-hidden col-span-2 row-span-2 cursor-pointer">
+                    <img src="https://z-cdn-media.chatglm.cn/files/232dc42e-cd77-4d30-a066-f1408599869d.png?auth_key=1878006460-4acbb6321698432f9f136220d217775f-0-b60023922dbdc9220769de43ef261465" alt="Fachada Hotel San José" class="w-full h-full object-cover transition-transform duration-500 min-h-[300px]">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-midnight/60 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-display font-bold text-lg">Fachada Principal</span>
+                    </div>
+                </div>
+                <!-- 4 fotos de instalaciones interiores -->
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="img/instalacion-1.jpg" alt="4° Piso — Escaleras" class="w-full h-48 object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-midnight/60 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-display font-semibold text-sm">4° Piso — Escaleras</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="img/instalacion-2.jpg" alt="4° Piso — Pasillo" class="w-full h-48 object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-midnight/60 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-display font-semibold text-sm">4° Piso — Pasillo</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="img/instalacion-3.jpg" alt="5° Piso — Pasillo" class="w-full h-48 object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-midnight/60 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-display font-semibold text-sm">5° Piso — Pasillo</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="img/instalacion-4.jpg" alt="3° Piso — Pasillo" class="w-full h-48 object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-midnight/60 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-display font-semibold text-sm">3° Piso — Pasillo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section id="opiniones" class="py-24 bg-white relative overflow-hidden">
+        <div class="grid-bg absolute inset-0"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-orange/5 rounded-full blur-[120px]"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-animate opacity-0-init">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-4">Opiniones</span>
+                <h2 class="font-display font-bold text-4xl text-midnight tracking-tight mb-4">
+                    Lo que dicen nuestros <span class="text-gradient">huéspedes</span>
+                </h2>
+                <p class="text-lg text-steel leading-relaxed">La mejor recomendación es la de quienes ya nos han visitado.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-cloud rounded-2xl p-8 border border-cool/60 scroll-animate opacity-0-init">
+                    <div class="flex gap-1 mb-4">
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                    </div>
+                    <p class="text-charcoal text-sm leading-relaxed mb-6">"Excelente atención y muy limpio. Las habitaciones son cómodas, la TV de 55 pulgadas es genial y la ubicación es inmejorable. Sin duda volveré."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full gradient-brand flex items-center justify-center text-white font-bold text-sm">MR</div>
+                        <div>
+                            <span class="font-display font-bold text-sm text-midnight block">María Rodríguez</span>
+                            <span class="text-xs text-steel">Viajera de negocios</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-cloud rounded-2xl p-8 border border-cool/60 scroll-animate opacity-0-init">
+                    <div class="flex gap-1 mb-4">
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                    </div>
+                    <p class="text-charcoal text-sm leading-relaxed mb-6">"Muy buen hotel para el precio. El personal es muy amable y te hace sentir como en casa. La habitación con baño propio y todo muy limpio."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-midnight flex items-center justify-center text-white font-bold text-sm">CG</div>
+                        <div>
+                            <span class="font-display font-bold text-sm text-midnight block">Carlos García</span>
+                            <span class="text-xs text-steel">Viajero frecuente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-cloud rounded-2xl p-8 border border-cool/60 scroll-animate opacity-0-init">
+                    <div class="flex gap-1 mb-4">
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange" data-icon="mdi:star-half-full"></span>
+                    </div>
+                    <p class="text-charcoal text-sm leading-relaxed mb-6">"Pasamos un fin de semana genial. La habitación matrimonial estaba impecable, el WiFi funcionaba perfecto y la ubicación te permite llegar a todo."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-salmon flex items-center justify-center text-white font-bold text-sm">LP</div>
+                        <div>
+                            <span class="font-display font-bold text-sm text-midnight block">Laura Pérez</span>
+                            <span class="text-xs text-steel">Viajera de placer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center scroll-animate opacity-0-init">
+                <a href="https://maps.app.goo.gl/YTFkHcRp9rjo8sVi6" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-white border border-cool rounded-2xl px-6 py-4 hover:border-primary/30 hover:shadow-lg transition-all duration-300 group">
+                    <span class="iconify text-3xl text-[#4285F4]" data-icon="mdi:google"></span>
+                    <div class="text-left">
+                        <div class="flex items-center gap-1">
+                            <span class="font-display font-bold text-midnight">4.5</span>
+                            <div class="flex gap-0.5">
+                                <span class="iconify text-orange text-sm" data-icon="mdi:star"></span>
+                                <span class="iconify text-orange text-sm" data-icon="mdi:star"></span>
+                                <span class="iconify text-orange text-sm" data-icon="mdi:star"></span>
+                                <span class="iconify text-orange text-sm" data-icon="mdi:star"></span>
+                                <span class="iconify text-orange text-sm" data-icon="mdi:star-half-full"></span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-steel">Ver reseñas en Google Maps →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ LOCATION ============ -->
+    <section class="py-24 bg-cloud relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-animate opacity-0-init rounded-2xl overflow-hidden shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] border border-cool/60 h-[400px] lg:h-[500px]">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.732169592385!2d-78.52585862814668!3d-6.680065450507897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91b3a330bffab6db%3A0xe2525d0f7eef4962!2sHotel%20San%20Jose!5e0!3m2!1ses!2spe!4v1778217282477!5m2!1ses!2spe"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full">
+                    </iframe>
+                </div>
+
+                <div class="scroll-animate opacity-0-init">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-4">Ubicación</span>
+                    <h2 class="font-display font-bold text-4xl text-midnight tracking-tight mb-6 leading-tight">
+                        Estamos en el <span class="text-gradient">mejor punto</span>
+                    </h2>
+                    <p class="text-lg text-steel leading-relaxed mb-8">
+                        Ubicados estratégicamente en Jr. San Carlos 933 para que tengas acceso fácil a los principales puntos de interés, transporte y servicios.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl gradient-brand flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-white text-xl" data-icon="mdi:map-marker"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-midnight mb-1">Dirección</h4>
+                                <p class="text-sm text-steel">Jr. San Carlos 933 — <a href="https://maps.app.goo.gl/YTFkHcRp9rjo8sVi6" target="_blank" rel="noopener" class="text-primary hover:text-coral transition-colors underline">Ver en Google Maps</a></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-midnight flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-white text-xl" data-icon="mdi:clock-outline"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-midnight mb-1">Check-in / Check-out</h4>
+                                <p class="text-sm text-steel">Check-in: 7:00 PM · Check-out: 1:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-midnight flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-white text-xl" data-icon="mdi:phone"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-midnight mb-1">Teléfonos</h4>
+                                <p class="text-sm text-steel">
+                                    <a href="tel:076627800" class="hover:text-primary transition-colors">076 627800</a> (Fijo)<br>
+                                    <a href="https://wa.me/51991851770" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">991 851 770</a> (WhatsApp)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contacto" class="py-24 bg-white relative overflow-hidden">
+        <div class="grid-bg absolute inset-0"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-animate opacity-0-init">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-4">Contacto</span>
+                <h2 class="font-display font-bold text-4xl text-midnight tracking-tight mb-4">
+                    ¿Tienes <span class="text-gradient">preguntas</span>?
+                </h2>
+                <p class="text-lg text-steel leading-relaxed">Estamos aquí para ayudarte. Contáctanos por el medio que prefieras.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <a href="tel:076627800" class="scroll-animate opacity-0-init group bg-cloud rounded-2xl p-8 text-center border border-cool/60 hover:border-primary/30 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-2xl gradient-brand flex items-center justify-center mx-auto mb-5 group-hover:shadow-[0_0_20px_rgba(241,90,60,0.4)] transition-all">
+                        <span class="iconify text-white text-2xl" data-icon="mdi:phone"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-midnight mb-2">Llámanos</h4>
+                    <p class="text-sm text-steel">076 627800</p>
+                </a>
+
+                <a href="https://wa.me/51991851770?text=Hola%2C%20quiero%20información%20sobre%20el%20Hotel%20San%20José" target="_blank" rel="noopener noreferrer" class="scroll-animate opacity-0-init group bg-cloud rounded-2xl p-8 text-center border border-cool/60 hover:border-[#25D366]/30 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-2xl bg-[#25D366] flex items-center justify-center mx-auto mb-5 group-hover:shadow-[0_0_20px_rgba(37,211,102,0.4)] transition-all">
+                        <span class="iconify text-white text-2xl" data-icon="mdi:whatsapp"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-midnight mb-2">WhatsApp</h4>
+                    <p class="text-sm text-steel">991 851 770</p>
+                </a>
+
+                <a href="https://maps.app.goo.gl/YTFkHcRp9rjo8sVi6" target="_blank" rel="noopener" class="scroll-animate opacity-0-init group bg-cloud rounded-2xl p-8 text-center border border-cool/60 hover:border-[#4285F4]/30 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-2xl bg-[#4285F4] flex items-center justify-center mx-auto mb-5 group-hover:shadow-[0_0_20px_rgba(66,133,244,0.4)] transition-all">
+                        <span class="iconify text-white text-2xl" data-icon="mdi:google"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-midnight mb-2">Google Maps</h4>
+                    <p class="text-sm text-steel">Jr. San Carlos 933</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA BANNER ============ -->
+    <section class="py-20 bg-cloud relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="rounded-3xl p-10 md:p-16 text-center relative overflow-hidden scroll-animate opacity-0-init" style="background: linear-gradient(160deg, #0a0f1a, #1b2d45);">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-[60px]"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-primary/5 rounded-full blur-[40px]"></div>
+
+                <div class="relative z-10">
+                    <div class="divider-gold mx-auto mb-8"></div>
+                    <h2 class="font-serif text-3xl md:text-4xl text-white font-light tracking-tight mb-4">
+                        ¿Listo para tu <span class="text-gold-shimmer">próxima estancia</span>?
+                    </h2>
+                    <p class="text-white/40 text-lg mb-8 max-w-xl mx-auto font-light">
+                        Contáctanos y asegura la mejor habitación en Hotel San José. ¡Te esperamos!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="https://wa.me/51991851770?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20San%20Jos%C3%A9" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold px-8 py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-midnight bg-white hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                            <span class="iconify text-[#25D366]" data-icon="mdi:whatsapp"></span>
+                            Contáctanos por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-midnight text-white/60 pt-20 pb-8 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px]" style="background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-16">
+                <div class="col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-gold/20" style="background: rgba(201,168,76,0.08);">
+                            <span class="iconify text-gold text-xl" data-icon="mdi:bed"></span>
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-white text-lg leading-none tracking-wide">HOTEL SAN JOSÉ</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6 max-w-xs">
+                        Más de 15 años brindando hospedaje con calidad, calidez y la mejor ubicación en Jr. San Carlos 933.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="https://www.facebook.com/share/1LKj5gbn1Y/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-blue-600/20 hover:border-blue-500/30 transition-all">
+                            <span class="iconify text-lg" data-icon="mdi:facebook"></span>
+                        </a>
+                        <a href="https://wa.me/51991851770" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-green-600/20 hover:border-green-500/30 transition-all">
+                            <span class="iconify text-lg" data-icon="mdi:whatsapp"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm mb-5">Hotel</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-sm hover:text-gold transition-colors">Inicio</a></li>
+                        <li><a href="#habitaciones" class="text-sm hover:text-gold transition-colors">Habitaciones</a></li>
+                        <li><a href="#servicios" class="text-sm hover:text-gold transition-colors">Servicios</a></li>
+                        <li><a href="#galeria" class="text-sm hover:text-gold transition-colors">Galería</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm mb-5">Información</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#opiniones" class="text-sm hover:text-gold transition-colors">Opiniones</a></li>
+                        <li><a href="#contacto" class="text-sm hover:text-gold transition-colors">Contacto</a></li>
+<li><a href="https://maps.app.goo.gl/YTFkHcRp9rjo8sVi6" target="_blank" rel="noopener" class="text-sm hover:text-gold transition-colors">Ubicación</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm mb-5">Contacto</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2">
+                            <span class="iconify text-gold/50 text-sm" data-icon="mdi:phone"></span>
+                            <a href="tel:076627800" class="hover:text-gold transition-colors">076 627800</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="iconify text-gold/50 text-sm" data-icon="mdi:whatsapp"></span>
+                            <a href="https://wa.me/51991851770" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">991 851 770</a>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="iconify text-gold/50 text-sm mt-0.5" data-icon="mdi:map-marker"></span>
+                            <span>Jr. San Carlos 933</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="iconify text-gold/50 text-sm mt-0.5" data-icon="mdi:clock-outline"></span>
+                            <span>In: 7:00 PM · Out: 1:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-white/25">© 2025 Hotel San José. Todos los derechos reservados.</p>
+                <p class="text-xs text-white/25">Jr. San Carlos 933 · <a href="tel:076627800" class="hover:text-gold/50 transition-colors">076 627800</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ WHATSAPP FLOAT ============ -->
+    <button id="waFloatBtn"
+       class="wa-float-btn fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 hover:shadow-[0_4px_30px_rgba(37,211,102,0.5)] transition-shadow duration-300 cursor-pointer border-0 outline-none"
+       aria-label="WhatsApp">
+        <span class="iconify text-white text-3xl" data-icon="mdi:whatsapp"></span>
+    </button>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script src="js/main.js"></script>
+</body>
+</html>
